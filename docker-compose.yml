@@ -1,0 +1,25 @@
+
+services:
+  database:
+    image: mongo:latest
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: user
+      MONGO_INITDB_ROOT_PASSWORD: pass
+    volumes:
+      - mongo-data:/data/movies
+    ports:
+      - "27017:27017"
+
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - database
+
+volumes:
+  mongo-data:
+
+
+
